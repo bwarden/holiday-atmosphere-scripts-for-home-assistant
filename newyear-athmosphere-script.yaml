@@ -73,9 +73,10 @@ sequence:
                           entity_id: "{{ repeat.item }}"
                         data:
                           brightness: 255
-                          xy_color:
-                            - 0.3227
-                            - 0.329
+                          rgb_color:
+                            - 255
+                            - 240
+                            - 240
                           transition: 0
                         continue_on_error: true
                         action: light.turn_on
@@ -88,9 +89,10 @@ sequence:
                           entity_id: "{{ repeat.item }}"
                         data:
                           brightness: 5
-                          xy_color:
-                            - 0.3127
-                            - 0.329
+                          rgb_color:
+                            - 255
+                            - 255
+                            - 255
                           transition: 0
                         continue_on_error: true
                         action: light.turn_on
@@ -102,16 +104,11 @@ sequence:
         sequence:
           - variables:
               confetti_colors:
-                - - 0.7006
-                  - 0.2993
-                - - 0.2138
-                  - 0.7097
-                - - 0.3645
-                  - 0.1765
-                - - 0.3227
-                  - 0.329
-                - - 0.5801
-                  - 0.3959
+                - [255, 0, 0]
+                - [0, 255, 0]
+                - [255, 0, 216]
+                - [255, 240, 240]
+                - [255, 106, 0]
           - repeat:
               until:
                 - condition: template
@@ -121,18 +118,21 @@ sequence:
                     for_each: "{{ lights_list }}"
                     sequence:
                       - variables:
-                          base_xy: "{{ confetti_colors | random }}"
-                          x_jitter: "{{ (range(-20,21) | random) / 1000 }}"
-                          y_jitter: "{{ (range(-20,21) | random) / 1000 }}"
-                          chosen_x: "{{ (base_xy[0] + x_jitter) | round(4) }}"
-                          chosen_y: "{{ (base_xy[1] + y_jitter) | round(4) }}"
+                          base_rgb: "{{ confetti_colors | random }}"
+                          r_jitter: "{{ range(-15, 16) | random }}"
+                          g_jitter: "{{ range(-15, 16) | random }}"
+                          b_jitter: "{{ range(-15, 16) | random }}"
+                          chosen_r: "{{ [0, [255, base_rgb[0] + r_jitter] | min] | max }}"
+                          chosen_g: "{{ [0, [255, base_rgb[1] + g_jitter] | min] | max }}"
+                          chosen_b: "{{ [0, [255, base_rgb[2] + b_jitter] | min] | max }}"
                           bright: "{{ range(200, 255) | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ chosen_x }}"
-                            - "{{ chosen_y }}"
+                          rgb_color:
+                            - "{{ chosen_r }}"
+                            - "{{ chosen_g }}"
+                            - "{{ chosen_b }}"
                           brightness: "{{ bright }}"
                           transition: 0
                         continue_on_error: true
@@ -150,9 +150,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 255
-                    xy_color:
-                      - 0.3227
-                      - 0.329
+                    rgb_color:
+                      - 255
+                      - 240
+                      - 240
                     transition: 0
                   continue_on_error: true
                   action: light.turn_on
@@ -167,9 +168,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 120
-                    xy_color:
-                      - 0.3227
-                      - 0.329
+                    rgb_color:
+                      - 255
+                      - 240
+                      - 240
                     transition: 4
                   continue_on_error: true
                   action: light.turn_on
@@ -186,20 +188,24 @@ sequence:
                     for_each: "{{ lights_list }}"
                     sequence:
                       - variables:
-                          base_xy:
-                            - 0.3227
-                            - 0.329
-                          x_jitter: "{{ (range(-40,41) | random) / 1000 }}"
-                          y_jitter: "{{ (range(-40,41) | random) / 1000 }}"
-                          chosen_x: "{{ (base_xy[0] + x_jitter) | round(4) }}"
-                          chosen_y: "{{ (base_xy[1] + y_jitter) | round(4) }}"
+                          base_rgb:
+                            - 255
+                            - 239
+                            - 239
+                          r_jitter: "{{ range(-25, 1) | random }}"
+                          g_jitter: "{{ range(-30, 17) | random }}"
+                          b_jitter: "{{ range(-45, 17) | random }}"
+                          chosen_r: "{{ [0, [255, base_rgb[0] + r_jitter] | min] | max }}"
+                          chosen_g: "{{ [0, [255, base_rgb[1] + g_jitter] | min] | max }}"
+                          chosen_b: "{{ [0, [255, base_rgb[2] + b_jitter] | min] | max }}"
                           bright: "{{ range(180, 255) | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ chosen_x }}"
-                            - "{{ chosen_y }}"
+                          rgb_color:
+                            - "{{ chosen_r }}"
+                            - "{{ chosen_g }}"
+                            - "{{ chosen_b }}"
                           brightness: "{{ bright }}"
                           transition: 0
                         continue_on_error: true
@@ -217,9 +223,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 40
-                    xy_color:
-                      - 0.433
-                      - 0.399
+                    rgb_color:
+                      - 255
+                      - 183
+                      - 115
                     transition: 1
                   continue_on_error: true
                   action: light.turn_on
@@ -234,20 +241,24 @@ sequence:
                     for_each: "{{ lights_list }}"
                     sequence:
                       - variables:
-                          base_xy:
-                            - 0.433
-                            - 0.399
-                          x_jitter: "{{ (range(-10,11) | random) / 1000 }}"
-                          y_jitter: "{{ (range(-10,11) | random) / 1000 }}"
-                          chosen_x: "{{ (base_xy[0] + x_jitter) | round(4) }}"
-                          chosen_y: "{{ (base_xy[1] + y_jitter) | round(4) }}"
+                          base_rgb:
+                            - 255
+                            - 183
+                            - 115
+                          r_jitter: "{{ range(-5, 6) | random }}"
+                          g_jitter: "{{ range(-12, 14) | random }}"
+                          b_jitter: "{{ range(-13, 13) | random }}"
+                          chosen_r: "{{ [0, [255, base_rgb[0] + r_jitter] | min] | max }}"
+                          chosen_g: "{{ [0, [255, base_rgb[1] + g_jitter] | min] | max }}"
+                          chosen_b: "{{ [0, [255, base_rgb[2] + b_jitter] | min] | max }}"
                           bright: "{{ range(30, 140) | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ chosen_x }}"
-                            - "{{ chosen_y }}"
+                          rgb_color:
+                            - "{{ chosen_r }}"
+                            - "{{ chosen_g }}"
+                            - "{{ chosen_b }}"
                           brightness: "{{ bright }}"
                           transition: "{{ range(2,6) | random }}"
                         continue_on_error: true

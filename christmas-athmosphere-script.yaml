@@ -86,20 +86,18 @@ sequence:
                     sequence:
                       - variables:
                           tree_colors:
-                            - - 0.2138
-                              - 0.7097
-                            - - 0.6389
-                              - 0.3548
-                            - - 0.3227
-                              - 0.329
-                          base_xy: "{{ tree_colors | random }}"
+                            - [0, 255, 0]
+                            - [255, 49, 0]
+                            - [255, 240, 240]
+                          base_rgb: "{{ tree_colors | random }}"
                           bright: "{{ range(110, 180) | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ base_xy[0] }}"
-                            - "{{ base_xy[1] }}"
+                          rgb_color:
+                            - "{{ base_rgb[0] }}"
+                            - "{{ base_rgb[1] }}"
+                            - "{{ base_rgb[2] }}"
                           brightness: "{{ bright }}"
                           transition: 2
                         continue_on_error: true
@@ -119,9 +117,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 60
-                    xy_color:
-                      - 0.1532
-                      - 0.2947
+                    rgb_color:
+                      - 0
+                      - 232
+                      - 255
                   continue_on_error: true
                   action: light.turn_on
                 - delay:
@@ -138,27 +137,22 @@ sequence:
                     sequence:
                       - variables:
                           blues:
-                            - - 0.1532
-                              - 0.2947
-                            - - 0.1781
-                              - 0.2843
-                            - - 0.1607
-                              - 0.2218
-                            - - 0.3227
-                              - 0.329
-                            - - 0.2858
-                              - 0.2747
-                            - - 0.3127
-                              - 0.329
-                          base_xy: "{{ blues | random }}"
+                            - [0, 232, 255]
+                            - [0, 223, 255]
+                            - [0, 181, 255]
+                            - [255, 240, 240]
+                            - [214, 204, 255]
+                            - [255, 255, 255]
+                          base_rgb: "{{ blues | random }}"
                           bright: "{{ range(40, 150) | random }}"
                           trans_speed: "{{ [1, 1, 2, 2, 3] | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ base_xy[0] }}"
-                            - "{{ base_xy[1] }}"
+                          rgb_color:
+                            - "{{ base_rgb[0] }}"
+                            - "{{ base_rgb[1] }}"
+                            - "{{ base_rgb[2] }}"
                           brightness: "{{ bright }}"
                           transition: "{{ trans_speed }}"
                         continue_on_error: true
@@ -178,9 +172,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 130
-                    xy_color:
-                      - 0.55
-                      - 0.39
+                    rgb_color:
+                      - 255
+                      - 116
+                      - 29
                   continue_on_error: true
                   action: light.turn_on
                 - delay:
@@ -196,21 +191,25 @@ sequence:
                     for_each: "{{ lights_list }}"
                     sequence:
                       - variables:
-                          base_xy:
-                            - 0.55
-                            - 0.39
-                          x_jitter: "{{ (range(-40, 41) | random) / 1000 }}"
-                          y_jitter: "{{ (range(-25, 26) | random) / 1000 }}"
-                          chosen_x: "{{ (base_xy[0] + x_jitter) | round(4) }}"
-                          chosen_y: "{{ (base_xy[1] + y_jitter) | round(4) }}"
+                          base_rgb:
+                            - 255
+                            - 116
+                            - 29
+                          r_jitter: "{{ range(-15, 16) | random }}"
+                          g_jitter: "{{ range(-33, 33) | random }}"
+                          b_jitter: "{{ range(-29, 54) | random }}"
+                          chosen_r: "{{ [0, [255, base_rgb[0] + r_jitter] | min] | max }}"
+                          chosen_g: "{{ [0, [255, base_rgb[1] + g_jitter] | min] | max }}"
+                          chosen_b: "{{ [0, [255, base_rgb[2] + b_jitter] | min] | max }}"
                           bright: "{{ range(90, 200) | random }}"
                           flame_speed: "{{ [1, 1.5, 2, 2.5] | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ chosen_x }}"
-                            - "{{ chosen_y }}"
+                          rgb_color:
+                            - "{{ chosen_r }}"
+                            - "{{ chosen_g }}"
+                            - "{{ chosen_b }}"
                           brightness: "{{ bright }}"
                           transition: "{{ flame_speed }}"
                         continue_on_error: true
@@ -230,9 +229,10 @@ sequence:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: 120
-                    xy_color:
-                      - 0.6389
-                      - 0.3548
+                    rgb_color:
+                      - 255
+                      - 49
+                      - 0
                   continue_on_error: true
                   action: light.turn_on
                 - delay:
@@ -249,21 +249,19 @@ sequence:
                     sequence:
                       - variables:
                           santa_colors:
-                            - - 0.6389
-                              - 0.3548
-                            - - 0.3227
-                              - 0.329
-                            - - 0.2138
-                              - 0.7097
-                          base_xy: "{{ santa_colors | random }}"
+                            - [255, 49, 0]
+                            - [255, 240, 240]
+                            - [0, 255, 0]
+                          base_rgb: "{{ santa_colors | random }}"
                           bright: "{{ range(140, 200) | random }}"
                           bounce_speed: "{{ [1.5, 2, 2.5] | random }}"
                       - target:
                           entity_id: "{{ repeat.item }}"
                         data:
-                          xy_color:
-                            - "{{ base_xy[0] }}"
-                            - "{{ base_xy[1] }}"
+                          rgb_color:
+                            - "{{ base_rgb[0] }}"
+                            - "{{ base_rgb[1] }}"
+                            - "{{ base_rgb[2] }}"
                           brightness: "{{ bright }}"
                           transition: "{{ bounce_speed }}"
                         continue_on_error: true
@@ -280,14 +278,15 @@ sequence:
               for_each: "{{ lights_list }}"
               sequence:
                 - variables:
-                    start_color: "{{ [[0.48, 0.42], [0.45, 0.40], [0.50, 0.43]] | random }}"
+                    start_color: "{{ [[255, 166, 66], [255, 173, 102], [255, 160, 33]] | random }}"
                 - target:
                     entity_id: "{{ repeat.item }}"
                   data:
                     brightness: "{{ range(100, 130) | random }}"
-                    xy_color:
+                    rgb_color:
                       - "{{ start_color[0] }}"
                       - "{{ start_color[1] }}"
+                      - "{{ start_color[2] }}"
                   continue_on_error: true
                   action: light.turn_on
                 - delay:
@@ -304,17 +303,12 @@ sequence:
                     sequence:
                       - variables:
                           champagne_colors:
-                            - - 0.48
-                              - 0.42
-                            - - 0.45
-                              - 0.4
-                            - - 0.5
-                              - 0.43
-                            - - 0.47
-                              - 0.41
-                            - - 0.52
-                              - 0.44
-                          base_xy: "{{ champagne_colors | random }}"
+                            - [255, 166, 66]
+                            - [255, 173, 102]
+                            - [255, 160, 33]
+                            - [255, 166, 81]
+                            - [255, 155, 0]
+                          base_rgb: "{{ champagne_colors | random }}"
                           highlight_chance: "{{ range(1, 11) | random }}"
                           base_bright: "{{ range(95, 125) | random }}"
                           highlight_bright: "{{ range(140, 170) | random }}"
@@ -325,9 +319,10 @@ sequence:
                           - target:
                               entity_id: "{{ repeat.item }}"
                             data:
-                              xy_color:
-                                - "{{ base_xy[0] }}"
-                                - "{{ base_xy[1] }}"
+                              rgb_color:
+                                - "{{ base_rgb[0] }}"
+                                - "{{ base_rgb[1] }}"
+                                - "{{ base_rgb[2] }}"
                               brightness: "{{ highlight_bright }}"
                               transition: "{{ range(4, 6) | random }}"
                             continue_on_error: true
@@ -345,9 +340,10 @@ sequence:
                           - target:
                               entity_id: "{{ repeat.item }}"
                             data:
-                              xy_color:
-                                - "{{ base_xy[0] }}"
-                                - "{{ base_xy[1] }}"
+                              rgb_color:
+                                - "{{ base_rgb[0] }}"
+                                - "{{ base_rgb[1] }}"
+                                - "{{ base_rgb[2] }}"
                               brightness: "{{ base_bright }}"
                               transition: "{{ range(5, 8) | random }}"
                             continue_on_error: true
@@ -369,9 +365,7 @@ sequence:
                     count: 8
                     sequence:
                       - variables:
-                          strobe_color: >-
-                            {{ [['0.6389', '0.3548'], ['0.2138', '0.7097'],
-                            ['0.3227', '0.329']] | random }}
+                          strobe_color: "{{ [[255, 49, 0], [0, 255, 0], [255, 240, 240]] | random }}"
                       - repeat:
                           for_each: "{{ lights_list }}"
                           sequence:
@@ -379,9 +373,10 @@ sequence:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
-                                  - "{{ strobe_color[0] | float }}"
-                                  - "{{ strobe_color[1] | float }}"
+                                rgb_color:
+                                  - "{{ strobe_color[0] }}"
+                                  - "{{ strobe_color[1] }}"
+                                  - "{{ strobe_color[2] }}"
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
@@ -415,9 +410,10 @@ sequence:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
-                                  - 0.6389
-                                  - 0.3548
+                                rgb_color:
+                                  - 255
+                                  - 49
+                                  - 0
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
@@ -432,9 +428,10 @@ sequence:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
-                                  - 0.2138
-                                  - 0.7097
+                                rgb_color:
+                                  - 0
+                                  - 255
+                                  - 0
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
@@ -449,9 +446,10 @@ sequence:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
-                                  - 0.3227
-                                  - 0.329
+                                rgb_color:
+                                  - 255
+                                  - 240
+                                  - 240
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
@@ -471,9 +469,10 @@ sequence:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
-                                  - 0.6389
-                                  - 0.3548
+                                rgb_color:
+                                  - 255
+                                  - 49
+                                  - 0
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
@@ -506,20 +505,18 @@ sequence:
                             - variables:
                                 light_index: "{{ lights_list.index(repeat.item) }}"
                                 solo_colors:
-                                  - - 0.6389
-                                    - 0.3548
-                                  - - 0.2138
-                                    - 0.7097
-                                  - - 0.3227
-                                    - 0.329
+                                  - [255, 49, 0]
+                                  - [0, 255, 0]
+                                  - [255, 240, 240]
                                 solo_color: "{{ solo_colors[light_index % 3] }}"
                             - target:
                                 entity_id: "{{ repeat.item }}"
                               data:
                                 brightness: 255
-                                xy_color:
+                                rgb_color:
                                   - "{{ solo_color[0] }}"
                                   - "{{ solo_color[1] }}"
+                                  - "{{ solo_color[2] }}"
                                 transition: 0
                               continue_on_error: true
                               action: light.turn_on
